@@ -364,7 +364,7 @@ Map<String, WheelPool> buildCreationPools() => <String, WheelPool>{
         requiredTags: <String>['faction:faction-shrek-1'],
       ),
       WheelOption(
-        id: 'mentor-shrek-2'
+        id: 'mentor-shrek-2',
         text: '学院导师',
         weight: 28,
         route: RouteType.human,
