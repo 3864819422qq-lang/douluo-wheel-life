@@ -214,7 +214,7 @@ Map<String, WheelPool> buildCreationPools() => <String, WheelPool>{
       WheelOption(id: 'soul-snow-lotus', text: '天山雪莲', weight: 3.5),
       WheelOption(id: 'soul-time-clock', text: '时光荆棘钟', weight: 1.6),
       WheelOption(id: 'soul-void-spear', text: '虚空裂界枪', weight: 1.5),
-      WheelOption(id: 'soul-double', text: '双生武魂', weight: 58),
+      WheelOption(id: 'soul-double', text: '双生武魂', weight: 98),
       WheelOption(id: 'soul-mutate', text: '未知变异武魂', weight: 12),
     ],
   ),
