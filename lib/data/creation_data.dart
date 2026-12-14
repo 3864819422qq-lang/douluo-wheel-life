@@ -1,190 +1,190 @@
-import '../domain/models.dart';
-import 'era_data.dart';
-import 'godhood_data.dart';
-import 'soul_beast_data.dart';
+导入 '../domain/models.dart';'../domain/models.dart';'../domain/models.dart';'../domain/models.dart';'../domain/models.dart';'../domain/models.dart';'../domain/models.dart';'../domain/models.dart';
+导入 'era_data.dart';
+导入 'godhood_data.dart';
+导入 'soul_beast_data.dart';
 
-Map<String, WheelPool> buildCreationPools() => <String, WheelPool>{
-  'era': WheelPool(
-    id: 'era',
-    title: '穿越时期',
-    options: eraProfiles
-        .map(
-          (profile) => WheelOption(
-            id: profile.id,
-            text: profile.title,
-            weight: switch (profile.id) {
-              'era-douluo-1' => 32,
-              'era-peerless' => 25,
-              'era-legend' => 23,
+map<String，WheelPool>buildCreationPools()=><String，WheelPool>{
+  'era'现在我们可以看到
+身份标识：'era',
+标题：'穿越时期',
+选项:时代
+图片
+车轮选项
+标签: 个人资料
+文本：profile.title，
+            weight: 开关(profile.id){
+              ‘年代斗罗-1’ => 32,
+              没有比较的时代 => 25,
+              那些年, => 23,
               _ => 20,
             },
           ),
         )
-        .toList(growable: false),
+.tolist(可增长：假的)，
   ),
-  'timeline': const WheelPool(
-    id: 'timeline',
-    title: '穿越时间线',
-    options: <WheelOption>[
-      WheelOption(id: 'time-before-5', text: '主角出生前 5 年', weight: 7),
-      WheelOption(id: 'time-before-4', text: '主角出生前 4 年', weight: 8),
-      WheelOption(id: 'time-before-3', text: '主角出生前 3 年', weight: 9),
-      WheelOption(id: 'time-before-2', text: '主角出生前 2 年', weight: 10),
-      WheelOption(id: 'time-before-1', text: '主角出生前 1 年', weight: 11),
-      WheelOption(id: 'time-birth', text: '主角出生当年', weight: 12),
-      WheelOption(id: 'time-after-1', text: '主角出生后 1 年', weight: 11),
-      WheelOption(id: 'time-after-2', text: '主角出生后 2 年', weight: 10),
-      WheelOption(id: 'time-after-3', text: '主角出生后 3 年', weight: 9),
-      WheelOption(id: 'time-after-4', text: '主角出生后 4 年', weight: 8),
-      WheelOption(id: 'time-after-5', text: '主角出生后 5 年', weight: 7),
+  '时间线'现在,我们要做些什么?
+身份标识：'时间线',
+标题：'穿越时间线',
+选项：<WheelOption>[
+WheelOption(ID：'5之前的时间'，文本：'主角出生前 5 年'，重量：7),
+WheelOption(ID：'4之前的时间'，文本：'主角出生前 4 年'，重量：8),
+WheelOption(ID：'3之前的时间'，文本：'主角出生前 3 年'，重量：9),
+WheelOption(ID：'时间--2'之前，文本：'主角出生前 2 年'，重量：10),
+WheelOption(ID：'时间-1之前'，文本：'主角出生前 1 年'，重量：11),
+WheelOption(ID：'时间-出生'，文本：'主角出生当年'，重量：12),
+WheelOption(ID：'1之后的时间'，文本：'主角出生后 1 年'，重量：11),
+WheelOption(ID：'2之后的时间'，文本：'主角出生后 2 年'，重量：10),
+WheelOption(ID：'3之后的时间'，文本：'主角出生后 3 年'，重量：9),'3之后的时间'，文本：'主角出生后 3 年'，重量：9),
+WheelOption(ID：'4之后的时间'，文本：'主角出生后 4 年'，重量：8),
+WheelOption(ID：'5年后的时间'，文本：'主角出生后 5 年'，重量：7),
     ],
   ),
-  'gender': const WheelPool(
-    id: 'gender',
-    title: '性别',
-    options: <WheelOption>[
-      WheelOption(id: 'gender-male', text: '男', weight: 50),
-      WheelOption(id: 'gender-female', text: '女', weight: 50),
+  '性别'现在,我们要做些什么?
+身份标识：'性别',
+标题：'性别',
+选项：<WheelOption>[
+WheelOption(ID：'性别-男性'，文本：没有人会说，重量：50),
+WheelOption(ID：“性别-女性”，文本：'女'，重量：50),
     ],
   ),
-  'characterName': const WheelPool(
-    id: 'characterName',
-    title: '命运之名',
-    options: <WheelOption>[
-      WheelOption(id: 'name-generated', text: '从姓名库抽取', weight: 1),
+  'characterName'现在,我们要做些什么?
+身份标识：'characterName',
+标题：'命运之名',
+选项：<WheelOption>[
+WheelOption(ID：'名称生成'，文本：'从姓名库抽取'，重量：1),
     ],
   ),
-  'appearance': const WheelPool(
-    id: 'appearance',
-    title: '容貌',
-    options: <WheelOption>[
-      WheelOption(id: 'appearance-plain', text: '平平无奇', weight: 10),
-      WheelOption(id: 'appearance-common', text: '稍显普通', weight: 14),
-      WheelOption(id: 'appearance-fresh', text: '清秀', weight: 25),
-      WheelOption(id: 'appearance-striking', text: '俊秀 / 秀丽', weight: 24),
-      WheelOption(id: 'appearance-outstanding', text: '非常出众', weight: 18),
-      WheelOption(id: 'appearance-rare', text: '特殊气质', weight: 14),
+  '外观'现在,我们要做些什么?
+身份标识：'外观',
+标题：'容貌',
+选项：<WheelOption>[
+WheelOption(ID：'外观-普通'，文本：'平平无奇'，重量：10),
+WheelOption(ID：'外观-通用'，文本：'稍显普通'，重量：14),
+WheelOption(ID：'外观-新鲜'，文本：'清秀'，重量：25),
+WheelOption(ID：'外观醒目'，文本：'俊秀 / 秀丽'，重量：24),
+WheelOption(ID：'外观-杰出'，文本：'非常出众'，重量：18),
+车轮选项(id：'外观罕见'，文本：'特殊气质'，重量：14)，
     ],
   ),
-  'race': const WheelPool(
-    id: 'race',
-    title: '种族',
-    options: <WheelOption>[
-      WheelOption(id: 'race-human', text: '普通人类', weight: 55),
-      WheelOption(id: 'race-human-family', text: '魂师家族人类', weight: 17),
-      WheelOption(id: 'race-human-bloodline', text: '特殊血脉人类', weight: 5),
-      WheelOption(id: 'race-beast-common', text: '普通魂兽', weight: 12),
-      WheelOption(id: 'race-beast-advanced', text: '高级魂兽', weight: 6),
-      WheelOption(id: 'race-beast-top', text: '顶级魂兽', weight: 3),
-      WheelOption(id: 'race-beast-shape', text: '十万年魂兽化形', weight: 1),
-      WheelOption(id: 'race-unknown', text: '未知生命', weight: 1),
+'种族'现在我们可以看到
+ID：'种族'，
+标题：'种族',
+选项：<WheelOption>[
+车轮选项(id：种族人类，文本：'普通人类'，重量：55)，
+车轮选项(id：'种族-人类-家庭'，文本：'魂师家族人类'，重量：17)，
+车轮选项(id：种族人类血统，文本：'特殊血脉人类'，重量：5)，
+车轮选项(id：'种族-野兽-普通'，文本：'普通魂兽'，重量：12)，
+车轮选项(id：种族-野兽-高级，文本：'高级魂兽'，重量：6)，
+车轮选项(id：'race-beast-top'，文本：'顶级魂兽'，重量：3)，
+车轮选项(id：'种族-野兽-形状'，文本：'十万年魂兽化形'，重量：1)，
+WheelOption(id：“未知种族”，文本：“”未知生命'，重量：1)，
     ],
   ),
-  'personality': const WheelPool(
-    id: 'personality',
-    title: '主性格与副性格',
-    options: <WheelOption>[
-      WheelOption(id: 'personality-calm', text: '冷静 / 坚韧', weight: 13),
-      WheelOption(id: 'personality-careful', text: '谨慎 / 重情重义', weight: 13),
-      WheelOption(id: 'personality-brave', text: '勇敢 / 正直', weight: 12),
-      WheelOption(id: 'personality-warm', text: '温柔 / 善良', weight: 12),
-      WheelOption(id: 'personality-ambitious', text: '野心勃勃 / 理智', weight: 16),
-      WheelOption(id: 'personality-free', text: '洒脱 / 随遇而安', weight: 12),
-      WheelOption(id: 'personality-proud', text: '自信 / 高傲', weight: 15),
-      WheelOption(id: 'personality-hot', text: '热血 / 感性', weight: 10),
-      WheelOption(id: 'personality-loner', text: '孤僻 / 谨慎多疑', weight: 13),
-      WheelOption(id: 'personality-scholar', text: '好学 / 求真', weight: 9),
-      WheelOption(id: 'personality-loyal', text: '忠诚 / 守诺', weight: 9),
-      WheelOption(id: 'personality-cunning', text: '机敏 / 善于谋划', weight: 12),
-      WheelOption(id: 'personality-merciful', text: '仁慈 / 不喜争斗', weight: 7),
-      WheelOption(id: 'personality-stubborn', text: '执着 / 不肯服输', weight: 6),
+“个性”：Const轮池(
+身份标识：'个性'，
+标题：'主性格与副性格'，
+选项：<WheelOption>[
+车轮选项(id：'个性-冷静'，文本：'冷静/坚韧'，重量：13)，
+车轮选项(id：'个人小心'，文本：'谨慎/重情重义'，重量：13)，
+车轮选项(id：'个性-勇敢'，文本：'勇敢/正直'，重量：12)，
+车轮选项(id：'个人温暖的'，文本：'温柔/善良'，重量：12)，
+“WheelOption(ID：'个性-雄心勃勃'，文本：'野心勃勃/理智'，重量：16)，
+车轮选项(id：'个性自由'，文本：'洒脱/随遇而安'，重量：12)，
+“WheelOption(ID：'个人滑稽的'，text：'自信/高傲'，重量：15)，
+车轮选项(id：'个性-热'，文本：'热血/感性'，重量：10)，
+车轮选项(id：'个人独行侠'，文本：'孤僻/谨慎多疑'，重量：13)，
+“WheelOption(ID：'个人学者'，text：'好学/求真'，重量：9)，
+车轮选项(id：'个性-忠诚'，文本：'忠诚/守诺'，重量：9)，
+      “WheelOption(ID：'个性狡猾'，文本：'机敏 / 善于谋划', weight: 12),
+      “WheelOption(ID：'个性慈悲'，文本：'仁慈 / 不喜争斗', weight: 7),
+      “WheelOption(ID：'性格固执的'，文本：'执着 / 不肯服输', weight: 6),
     ],
   ),
-  'aspiration': const WheelPool(
-    id: 'aspiration',
-    title: '人生志向',
-    options: <WheelOption>[
-      WheelOption(id: 'aspire-god', text: '登临神界', weight: 14),
-      WheelOption(id: 'aspire-beast', text: '守护魂兽', weight: 14),
-      WheelOption(id: 'aspire-technology', text: '成为魂导神匠', weight: 13),
-      WheelOption(id: 'aspire-sect', text: '重建宗门', weight: 15),
-      WheelOption(id: 'aspire-unify', text: '统一大陆', weight: 9),
-      WheelOption(id: 'aspire-stars', text: '探索星海', weight: 11),
-      WheelOption(id: 'aspire-revenge', text: '向宿敌复仇', weight: 10),
-      WheelOption(id: 'aspire-free', text: '守护自由人生', weight: 14),
+'渴望现在我们可以看到
+    ID：'渴望',
+    标题：'人生志向',
+选项：<WheelOption>[
+      “WheelOption(ID：'渴望神'，文本：'登临神界'，重量：14),
+      “WheelOption(ID：'渴望野兽'，文本：'守护魂兽'，重量：14),
+      “WheelOption(ID：“aspire-technology”，文本：'成为魂导神匠'，重量：13),
+WheelOption(ID：'aspire-sect'，文本：'重建宗门'，重量：15),
+WheelOption(ID：'抱负-统一'，文本：'统一大陆'，重量：9),
+WheelOption(ID：'抱负-星星'，文本：'探索星海'，重量：11),
+WheelOption(ID：“抱负-复仇”，文本：'向宿敌复仇'，重量：10),
+WheelOption(ID：'无抱负'，文本：'守护自由人生'，重量：14),
     ],
   ),
-  'family': const WheelPool(
-    id: 'family',
-    title: '家庭与出身',
-    options: <WheelOption>[
-      WheelOption(id: 'family-orphan', text: '孤儿', weight: 11),
-      WheelOption(id: 'family-farmer', text: '普通农户', weight: 24),
-      WheelOption(id: 'family-merchant', text: '普通商人家庭', weight: 15),
-      WheelOption(id: 'family-soul', text: '普通魂师家庭', weight: 21),
-      WheelOption(id: 'family-sect', text: '小宗门家庭', weight: 11),
-      WheelOption(id: 'family-noble', text: '帝国贵族', weight: 7),
-      WheelOption(id: 'family-hidden', text: '隐世家族', weight: 14),
-      WheelOption(id: 'family-special', text: '特殊身份', weight: 17),
+  '家庭'现在,我们要做些什么?
+身份标识：'家庭',
+标题：'家庭与出身',
+选项：<WheelOption>[
+WheelOption(ID：'家族孤儿'，文本：'孤儿'，重量：11),
+WheelOption(ID：“家庭农民”，文本：'普通农户'，重量：14),
+WheelOption(ID：“家庭商户”，文本：'普通商人家庭'，重量：15),
+WheelOption(ID：“家庭-灵魂”，文本：'普通魂师家庭'，重量：15),
+WheelOption(ID：'家族-教派'，文本：'小宗门家庭'，重量：11),
+WheelOption(ID：'家族贵族'，文本：'帝国贵族'，重量：7),
+WheelOption(ID：“家庭隐藏”，文本：'隐世家族'，重量：20),
+WheelOption(ID：'家庭-特殊'，文本：'特殊身份'，重量：27),
     ],
   ),
-  'constitution': const WheelPool(
-    id: 'constitution',
-    title: '身体素质',
-    options: <WheelOption>[
-      WheelOption(id: 'body-weak', text: '虚弱', weight: 9),
-      WheelOption(id: 'body-normal', text: '普通', weight: 35),
-      WheelOption(id: 'body-healthy', text: '健康', weight: 28),
-      WheelOption(id: 'body-good', text: '优秀', weight: 24),
-      WheelOption(id: 'body-gifted', text: '天赋异禀', weight: 16),
-      WheelOption(id: 'body-monster', text: '怪物体质', weight: 8),
+  '宪法': Const WheelPool(
+身份标识：'宪法',
+标题：'身体素质',
+选项：<WheelOption>[
+WheelOption(ID：'身体虚弱'，文本：'虚弱'，重量：9),
+WheelOption(ID：'身体正常'，文本：'普通'，重量：15),
+WheelOption(ID：'身体健康'，文本：'健康'，重量：20),
+WheelOption(ID：'身体良好'，文本：'优秀'，重量：32),
+WheelOption(ID：'身体天赋'，文本：'天赋异禀'，重量：26),
+WheelOption(ID：'体怪'，文本：'怪物体质'，重量：18),
     ],
   ),
-  'spirit': const WheelPool(
-    id: 'spirit',
-    title: '精神天赋',
-    options: <WheelOption>[
-      WheelOption(id: 'spirit-dull', text: '迟钝', weight: 8),
-      WheelOption(id: 'spirit-normal', text: '普通', weight: 38),
-      WheelOption(id: 'spirit-sharp', text: '敏锐', weight: 28),
-      WheelOption(id: 'spirit-good', text: '优秀', weight: 24),
-      WheelOption(id: 'spirit-genius', text: '精神天才', weight: 14),
-      WheelOption(id: 'spirit-special', text: '特殊精神体质', weight: 8),
+  'spirit': Const WheelPool(
+身份标识：'spirit',
+标题：'精神天赋',
+选项：<WheelOption>[
+WheelOption(ID：'精神-沉闷'，文本：'迟钝'，重量：8),
+WheelOption(ID：'精神正常'，文本：'普通'，重量：16),
+WheelOption(ID：“灵锐”，文本：'敏锐'，重量：18),
+WheelOption(ID：'精神-好'，文本：'优秀'，重量：32),
+WheelOption(ID：“精神-天才”，文本：'精神天才'，重量：24),
+WheelOption(ID：'spirit-special'，文本：'特殊精神体质'，重量：22),
     ],
   ),
-  'talent': const WheelPool(
-    id: 'talent',
-    title: '武魂天赋',
-    options: <WheelOption>[
-      WheelOption(id: 'talent-none', text: '无魂师天赋', weight: 4),
-      WheelOption(id: 'talent-weak', text: '微弱', weight: 10),
-      WheelOption(id: 'talent-normal', text: '普通', weight: 30),
-      WheelOption(id: 'talent-good', text: '良好', weight: 22),
-      WheelOption(id: 'talent-excellent', text: '优秀', weight: 12),
-      WheelOption(id: 'talent-top', text: '顶尖', weight: 6),
-      WheelOption(id: 'talent-rare', text: '绝世', weight: 7.5),
-      WheelOption(id: 'talent-genius', text: '妖孽', weight: 3),
-      WheelOption(id: 'talent-god', text: '神级潜质', weight: 0.9),
-      WheelOption(id: 'talent-unknown', text: '未知变异', weight: 0.6),
+  '人才': Const WheelPool(
+身份标识：'人才',
+标题：'武魂天赋',
+选项：<WheelOption>[
+WheelOption(ID：“天赋-无”，文本：'无魂师天赋'，重量：4),
+WheelOption(ID：“才弱”，文本：'微弱'，重量：7),
+WheelOption(ID："正常人才"，文本：'普通'，重量：10),
+WheelOption(ID：‘人才好’，文本：'良好'，重量：14),
+WheelOption(ID："优秀的人才"，文本：'优秀'，重量：16),
+WheelOption(ID：'顶尖人才'，文本：'顶尖'，重量：20),
+WheelOption(ID：'天赋-稀有'，文本：'绝世'，重量：15.5),
+WheelOption(ID：“天才”，文本：'妖'，重量：7),
+WheelOption(ID：“天赋上帝”，文本：'神级潜质'，重量：5.9),
+WheelOption(ID："未知的人才"，文本：'未知变异'，重量：0.6),
     ],
   ),
-  'martialSoul': const WheelPool(
-    id: 'martialSoul',
+  '军魂': Const WheelPool(
+身份标识：'军魂',
     title: '武魂觉醒',
-    options: <WheelOption>[
-      WheelOption(id: 'soul-plant', text: '青藤长弓', weight: 3.5),
-      WheelOption(id: 'soul-beast', text: '影狼', weight: 4.5),
-      WheelOption(id: 'soul-element', text: '流火灯', weight: 4),
-      WheelOption(id: 'soul-tool', text: '星纹罗盘', weight: 4),
+选项：<WheelOption>[
+      WheelOption(id: 'soul-plant', text: '青藤长弓', weight: 1.5),
+      WheelOption(id: 'soul-beast', text: '影狼', weight: 1.5),
+      WheelOption(id: 'soul-element', text: '流火灯', weight: 2),
+      WheelOption(id: 'soul-tool', text: '星纹罗盘', weight: 2),
       WheelOption(id: 'soul-aux', text: '回春铃', weight: 3.5),
       WheelOption(id: 'soul-mind', text: '明镜之眼', weight: 3),
       WheelOption(id: 'soul-special', text: '苍雷龙印', weight: 4),
-      WheelOption(id: 'soul-blue-silver-grass', text: '蓝银草', weight: 5),
+      WheelOption(id: 'soul-blue-silver-grass', text: '蓝银草', weight: 1),
       WheelOption(id: 'soul-blue-silver-emperor', text: '蓝银皇', weight: 4.2),
       WheelOption(id: 'soul-haotian-hammer', text: '昊天锤', weight: 1.8),
       WheelOption(id: 'soul-soft-bone-rabbit', text: '柔骨兔', weight: 5),
       WheelOption(id: 'soul-white-tiger', text: '邪眸白虎', weight: 3.5),
-      WheelOption(id: 'soul-nether-cat', text: '幽冥灵猫', weight: 4),
+      WheelOption(id: 'soul-nether-cat', text: '幽冥灵猫', weight: 2),
       WheelOption(id: 'soul-evil-fire-phoenix', text: '邪火凤凰', weight: 2.8),
       WheelOption(id: 'soul-sausage', text: '香肠', weight: 3.5),
       WheelOption(id: 'soul-seven-treasure', text: '七宝琉璃塔', weight: 2.5),
@@ -199,12 +199,12 @@ Map<String, WheelPool> buildCreationPools() => <String, WheelPool>{
       WheelOption(id: 'soul-death-spider', text: '死亡蛛皇', weight: 2.7),
       WheelOption(id: 'soul-soul-eating-spider', text: '噬魂蛛皇', weight: 2.4),
       WheelOption(id: 'soul-break-spear', text: '破魂枪', weight: 4),
-      WheelOption(id: 'soul-gorilla', text: '大力猩猩', weight: 5),
-      WheelOption(id: 'soul-swift', text: '尖尾雨燕', weight: 5),
-      WheelOption(id: 'soul-armored-rhino', text: '板甲巨犀', weight: 5),
+      WheelOption(id: 'soul-gorilla', text: '大力猩猩', weight: 3),
+      WheelOption(id: 'soul-swift', text: '尖尾雨燕', weight: 2),
+      WheelOption(id: 'soul-armored-rhino', text: '板甲巨犀', weight: 2),
       WheelOption(id: 'soul-spirit-eyes', text: '灵眸', weight: 2.5),
       WheelOption(id: 'soul-ice-scorpion', text: '冰碧帝皇蝎', weight: 2.4),
-      WheelOption(id: 'soul-light-butterfly', text: '光明女神蝶', weight: 1.5),
+      WheelOption(id: 'soul-light-butterfly', text: '光明女神蝶', weight: 2.5),
       WheelOption(id: 'soul-soul-cauldron', text: '三生镇魂鼎', weight: 2),
       WheelOption(id: 'soul-nine-phoenix-flute', text: '九凤来仪箫', weight: 2.5),
       WheelOption(id: 'soul-glutton-bull', text: '饕餮神牛', weight: 3.6),
@@ -214,14 +214,14 @@ Map<String, WheelPool> buildCreationPools() => <String, WheelPool>{
       WheelOption(id: 'soul-snow-lotus', text: '天山雪莲', weight: 3.5),
       WheelOption(id: 'soul-time-clock', text: '时光荆棘钟', weight: 1.6),
       WheelOption(id: 'soul-void-spear', text: '虚空裂界枪', weight: 1.5),
-      WheelOption(id: 'soul-double', text: '双生武魂', weight: 2),
-      WheelOption(id: 'soul-mutate', text: '未知变异武魂', weight: 4),
+      WheelOption(id: 'soul-double', text: '双生武魂', weight: 16),
+      WheelOption(id: 'soul-mutate', text: '未知变异武魂', weight: 12),
     ],
   ),
   'innatePower': const WheelPool(
     id: 'innatePower',
     title: '先天魂力',
-    options: <WheelOption>[
+选项：<WheelOption>[
       WheelOption(id: 'power-0', text: '先天无魂力（0级）', weight: 3),
       WheelOption(id: 'power-1', text: '1级', weight: 5),
       WheelOption(id: 'power-2', text: '2级', weight: 10),
