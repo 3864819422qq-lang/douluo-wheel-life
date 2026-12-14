@@ -24,8 +24,10 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Upgrade Gradle wrapper
-        run: sed -i 's/gradle-9.1.0-bin.zip/gradle-9.3.1-bin.zip/' android/gradle/wrapper/gradle-wrapper.properties
+      - name: Fix Gradle and AGP versions
+        run: |
+          sed -i 's/gradle-9.1.0-bin.zip/gradle-9.5.0-bin.zip/' android/gradle/wrapper/gradle-wrapper.properties
+          sed -i 's/id("com.android.application") version "9.0.1"/id("com.android.application") version "9.1.1"/' android/settings.gradle.kts
 
       - name: Pub get
         run: flutter pub get
